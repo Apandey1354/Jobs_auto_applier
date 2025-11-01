@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujjwal Kharel - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.6/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { motion } = window.FramerMotion;
+
+        // Button Component (Inspired by shadcn/ui)
+        const Button = ({ children, className, ...props }) => (
+            <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700 h-10 py-2 px-4 ${className}`}
+                {...props}
+            >
+                {children}
+            </motion.button>
+        );
+
+        // Card Component (Inspired by shadcn/ui)
+        const Card = ({ children, className }) => (
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={`rounded-lg border bg-white shadow-sm ${className}`}
+            >
+                {children}
+            </motion.div>
+        );
+
+        const CardContent = ({ children, className }) => (
+            <div className={`p-6 ${className}`}>{children}</div>
+        );
+
+        const App = () => (
+            <div className="bg-gray-100 text-gray-800">
+                {/* Hero Section */}
+                <motion.section
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1 }}
+                    className="hero-bg text-white min-h-screen flex items-center justify-center"
+                >
+                    <div className="container mx-auto px-6 text-center">
+                        <motion.h1
+                            initial={{ y: 50, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="text-5xl md:text-7xl font-bold mb-4"
+                        >
+                            Ujjwal Kharel
+                        </motion.h1>
+                        <motion.p
+                            initial={{ y: 50, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.4 }}
+                            className="text-xl md:text-2xl mb-6"
+                        >
+                            Computer Engineering Student | Innovator & Developer
+                        </motion.p>
+                        <Button onClick={() => document.getElementById('about').scrollIntoView({ behavior: 'smooth' })}>
+                            Discover My Work
+                        </Button>
+                    </div>
+                </motion.section>
+
+                {/* About Section */}
+                <section id="about" className="py-16 bg-white">
+                    <div className="container mx-auto px-6">
+                        <motion.h2
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                            className="text-4xl font-bold text-center mb-12"
+                        >
+                            About Me
+                        </motion.h2>
+                        <div className="flex flex-col md:flex-row items-center gap-8">
+                            <motion.div
+                                initial={{ opacity: 0, x: -50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.5 }}
+                                className="md:w-1/2"
+                            >
+                                <img src="https://via.placeholder.com/400" alt="Ujjwal Kharel" className="rounded-lg shadow-lg hover-scale w-full" />
+                            </motion.div>
+                            <motion.div
+                                initial={{ opacity: 0, x: 50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.5 }}
+                                className="md:w-1/2"
+                            >
+                                <p className="text-lg leading-relaxed">
+                                    Hi, I'm Ujjwal Kharel, a passionate Computer Engineering student dedicated to crafting innovative solutions through code and creativity.
+                                </p>
+                                <p className="text-lg leading-relaxed mt-4">
+                                    My expertise spans software development, system design, and problem-solving. I'm always exploring new technologies to build impactful projects. Check out my work below or reach out to collaborate!
+                                </p>
+                                <Button className="mt-6" onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}>
+                                    Contact Me
+                                </Button>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Projects Section */}
+                <section id="projects" className="py-16 bg-gray-100">
+                    <div className="container mx-auto px-6">
+                        <motion.h2
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                            className="text-4xl font-bold text-center mb-12"
+                        >
+                            My Projects
+                        </motion.h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {[
+                                { title: "Project One", desc: "A web app solving real-world challenges with modern tech.", img: "https://via.placeholder.com/300" },
+                                { title: "Project Two", desc: "A system design project showcasing engineering expertise.", img: "https://via.placeholder.com/300" },
+                                { title: "Project Three", desc: "A creative solution using advanced algorithms.", img: "https://via.placeholder.com/300" }
+                            ].map((project, index) => (
+                                <Card key={index}>
+                                    <CardContent>
+                                        <img src={project.img} alt={project.title} className="w-full h-48 object-cover rounded-md mb-4" />
+                                        <h3 className="text-xl font-semibold">{project.title}</h3>
+                                        <p className="text-gray-600 mt-2">{project.desc}</p>
+                                        <a href="#" className="text-blue-600 font-semibold mt-4 inline-block">View Project</a>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Contact Section */}
+                <section id="contact" className="py-16 bg-blue-600 text-white">
+                    <div className="container mx-auto px-6 text-center">
+                        <motion.h2
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                            className="text-4xl font-bold mb-12"
+                        >
+                            Get in Touch
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            transition={{ duration: 0.5, delay: 0.2 }}
+                            className="text-lg mb-6"
+                        >
+                            Want to collaborate or learn more? Drop me a message!
+                        </motion.p>
+                        <Button as="a" href="mailto:ujjwal.kharel@example.com">Email Me</Button>
+                    </div>
+                </section>
+
+                {/* Footer */}
+                <footer className="bg-gray-800 text-white py-6">
+                    <div className="container mx-auto px-6 text-center">
+                        <p>© 2025 Ujjwal Kharel. All rights reserved.</p>
+                        <div className="mt-4">
+                            <a href="https://linkedin.com" className="text-gray-400 hover:text-white mx-2">LinkedIn</a>
+                            <a href="https://github.com" className="text-gray-400 hover:text-white mx-2">GitHub</a>
+                            <a href="https://twitter.com" className="text-gray-400 hover:text-white mx-2">Twitter</a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        );
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
